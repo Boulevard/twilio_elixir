@@ -23,6 +23,10 @@ defmodule Twilio.Resources.Api.V2010.OutgoingCallerId do
   | `phone_number` | The phone number in [E.164](https://www.twilio.com/docs/glossary/what-e164) format, which consists of a + followed by the country code and subscriber number.. Format: phone-number. PII: standard |
   | `sid` | The unique string that that we created to identify the OutgoingCallerId resource. |
   | `uri` | The URI of the resource, relative to `https://api.twilio.com`. |
+  # credo:disable-for-next-line Credo.Check.Readability.MaxLineLength
+  | `call_sid` | The SID of the [Call](https://www.twilio.com/docs/voice/api/call-resource) the Caller ID is associated with. |
+  # credo:disable-for-next-line Credo.Check.Readability.MaxLineLength
+  | `validation_code` | The 6 digit validation code that someone must enter to validate the Caller ID  when `phone_number` is called. |
   """
 
   @type t :: %__MODULE__{
@@ -32,7 +36,9 @@ defmodule Twilio.Resources.Api.V2010.OutgoingCallerId do
           friendly_name: String.t() | nil,
           phone_number: String.t() | nil,
           sid: String.t() | nil,
-          uri: String.t() | nil
+          uri: String.t() | nil,
+          call_sid: String.t() | nil,
+          validation_code: String.t() | nil
         }
 
   defstruct [
@@ -42,7 +48,9 @@ defmodule Twilio.Resources.Api.V2010.OutgoingCallerId do
     :friendly_name,
     :phone_number,
     :sid,
-    :uri
+    :uri,
+    :call_sid,
+    :validation_code
   ]
 
   @object_name "api.v2010.account.outgoing_caller_id"

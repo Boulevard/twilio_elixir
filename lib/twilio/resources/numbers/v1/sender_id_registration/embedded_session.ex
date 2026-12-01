@@ -18,6 +18,7 @@ defmodule Twilio.Resources.Numbers.V1.SenderIdRegistration.EmbeddedSession do
           sessionToken: String.t()
         }
 
+  @derive {Inspect, except: [:sessionToken]}
   defstruct [:id, :sessionId, :sessionToken]
 
   @object_name "numbers.v1.create_embedded_session_response"

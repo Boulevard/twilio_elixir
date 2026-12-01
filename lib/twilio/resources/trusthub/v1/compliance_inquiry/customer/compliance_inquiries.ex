@@ -20,6 +20,7 @@ defmodule Twilio.Resources.Trusthub.V1.ComplianceInquiry.Customer.ComplianceInqu
           url: String.t() | nil
         }
 
+  @derive {Inspect, except: [:inquiry_session_token]}
   defstruct [:customer_id, :inquiry_id, :inquiry_session_token, :url]
 
   @object_name "trusthub.v1.compliance_inquiry"

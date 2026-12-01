@@ -95,7 +95,12 @@ defmodule Twilio.Generator.OpenAPI do
 
       # Extract schema and properties
       schema_name = find_schema_name(list_item, instance_item, schemas)
-      properties = extract_properties(schema_name, schemas)
+
+      properties =
+        schema_name
+        |> extract_properties(schemas)
+        |> add_response_properties([list_item, instance_item], schemas)
+
       sid_prefix = extract_sid_prefix(schema_name, schemas)
 
       # Extract page key from list response
@@ -158,7 +163,12 @@ defmodule Twilio.Generator.OpenAPI do
 
       operations = extract_instance_operations(inst_path, inst_item, schemas)
       schema_name = find_schema_name(nil, inst_item, schemas)
-      properties = extract_properties(schema_name, schemas)
+
+      properties =
+        schema_name
+        |> extract_properties(schemas)
+        |> add_response_properties([inst_item], schemas)
+
       sid_prefix = extract_sid_prefix(schema_name, schemas)
       path_params = extract_parent_params(inst_path, :instance)
       sid_param = detect_sid_param(inst_path)
@@ -322,6 +332,21 @@ defmodule Twilio.Generator.OpenAPI do
   end
 
   defp ref_to_name(ref), do: ref |> String.split("/") |> List.last()
+
+  # A POST can return fields its GET lacks, such as a new API key's secret.
+  defp add_response_properties(properties, items, schemas) do
+    known = MapSet.new(properties, & &1.name)
+
+    extra =
+      items
+      |> Enum.reject(&is_nil/1)
+      |> Enum.map(&schema_name_from_response(&1, "post"))
+      |> Enum.flat_map(&extract_properties(&1, schemas))
+      |> Enum.reject(&MapSet.member?(known, &1.name))
+      |> Enum.uniq_by(& &1.name)
+
+    properties ++ extra
+  end
 
   defp extract_properties(nil, _schemas), do: []
 

@@ -26,6 +26,7 @@ defmodule Twilio.Resources.Accounts.V1.AuthToken.Secondary do
           url: String.t() | nil
         }
 
+  @derive {Inspect, except: [:secondary_auth_token]}
   defstruct [:account_sid, :date_created, :date_updated, :secondary_auth_token, :url]
 
   @object_name "accounts.v1.secondary_auth_token"

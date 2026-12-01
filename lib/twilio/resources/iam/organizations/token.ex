@@ -22,6 +22,7 @@ defmodule Twilio.Resources.Iam.Organizations.Token do
           token_type: String.t() | nil
         }
 
+  @derive {Inspect, except: [:access_token, :id_token, :refresh_token]}
   defstruct [:access_token, :expires_in, :id_token, :refresh_token, :token_type]
 
   @object_name "oauth.v1.token"

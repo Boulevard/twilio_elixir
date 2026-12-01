@@ -38,6 +38,7 @@ defmodule Twilio.Resources.Verify.V2.Service.AccessToken do
           url: String.t() | nil
         }
 
+  @derive {Inspect, except: [:token]}
   defstruct [
     :account_sid,
     :date_created,

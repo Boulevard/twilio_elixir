@@ -31,6 +31,7 @@ defmodule Twilio.Resources.Api.V2010.Token do
           username: String.t() | nil
         }
 
+  @derive {Inspect, except: [:password]}
   defstruct [:account_sid, :date_created, :date_updated, :ice_servers, :password, :ttl, :username]
 
   @object_name "api.v2010.account.token"

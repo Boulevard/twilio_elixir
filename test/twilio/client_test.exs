@@ -97,6 +97,16 @@ defmodule Twilio.ClientTest do
     end
   end
 
+  describe "inspect/1" do
+    test "hides the auth token" do
+      refute inspect(Client.new("ACxxx", "auth_token_value")) =~ "auth_token_value"
+    end
+
+    test "hides the API key secret" do
+      refute inspect(Client.from_api_key("ACxxx", "SKxxx", "api_key_secret")) =~ "api_key_secret"
+    end
+  end
+
   describe "request/4 — basic" do
     test "makes a GET request and parses JSON", %{client: client} do
       assert {:ok, data} =
