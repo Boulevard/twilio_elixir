@@ -1,7 +1,9 @@
 defmodule Twilio.ServiceIntegrationTest do
   use ExUnit.Case, async: true
 
+  alias Twilio.Api.V2010.KeyService
   alias Twilio.Api.V2010.MessageService
+  alias Twilio.Resources.Api.V2010.Key
   alias Twilio.Resources.Api.V2010.Message
 
   setup do
@@ -117,6 +119,29 @@ defmodule Twilio.ServiceIntegrationTest do
       end)
 
       assert :ok = MessageService.delete(client, "SM789")
+    end
+  end
+
+  describe "KeyService.create/3" do
+    test "returns the new key's secret without printing it", %{client: client} do
+      Twilio.Test.stub(fn _method, url, _headers, _body ->
+        assert url =~ "/Keys.json"
+
+        body =
+          JSON.encode!(%{
+            "sid" => "SK123",
+            "friendly_name" => "sched",
+            "secret" => "api_key_secret"
+          })
+
+        {201, [{"content-type", "application/json"}], body}
+      end)
+
+      assert {:ok, %Key{} = key} = KeyService.create(client, %{"FriendlyName" => "sched"})
+
+      assert key.sid == "SK123"
+      assert key.secret == "api_key_secret"
+      refute inspect(key) =~ "api_key_secret"
     end
   end
 end

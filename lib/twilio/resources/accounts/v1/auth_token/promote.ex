@@ -25,6 +25,7 @@ defmodule Twilio.Resources.Accounts.V1.AuthToken.Promote do
           url: String.t() | nil
         }
 
+  @derive {Inspect, except: [:auth_token]}
   defstruct [:account_sid, :auth_token, :date_created, :date_updated, :url]
 
   @object_name "accounts.v1.auth_token_promotion"

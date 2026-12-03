@@ -35,6 +35,7 @@ defmodule Twilio.Client do
           user_agent_extensions: [String.t()]
         }
 
+  @derive {Inspect, except: [:auth_token, :password]}
   defstruct [
     :account_sid,
     :auth_token,

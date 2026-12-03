@@ -30,6 +30,8 @@ defmodule Twilio.Resources.Verify.V2.Service.Entity.Factor do
   | `sid` | A 34 character string that uniquely identifies this Factor. |
   | `status` | The Status of this Factor. One of `unverified` or `verified`.. Values: `unverified`, `verified` |
   | `url` | The URL of this resource.. Format: uri |
+  # credo:disable-for-next-line Credo.Check.Readability.MaxLineLength
+  | `binding` | Contains the `factor_type` specific secret and metadata. For push, this is `binding.public_key` and `binding.alg`. For totp, this is `binding.secret` and `binding.uri`. The `binding.uri` property is generated following the [google authenticator key URI format](https://github.com/google/google-authenticator/wiki/Key-Uri-Format), and `Factor.friendly_name` is used for the “accountname” value and `Service.friendly_name` or `Service.totp.issuer` is used for the `issuer` value.   The Binding property is ONLY returned upon Factor creation. |
   """
 
   @type t :: %__MODULE__{
@@ -45,9 +47,12 @@ defmodule Twilio.Resources.Verify.V2.Service.Entity.Factor do
           service_sid: String.t() | nil,
           sid: String.t() | nil,
           status: String.t(),
-          url: String.t() | nil
+          url: String.t() | nil,
+          binding: String.t() | nil,
+          options: String.t() | nil
         }
 
+  @derive {Inspect, except: [:binding]}
   defstruct [
     :account_sid,
     :config,
@@ -61,7 +66,9 @@ defmodule Twilio.Resources.Verify.V2.Service.Entity.Factor do
     :service_sid,
     :sid,
     :status,
-    :url
+    :url,
+    :binding,
+    :options
   ]
 
   @object_name "verify.v2.service.entity.factor"

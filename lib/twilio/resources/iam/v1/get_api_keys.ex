@@ -17,6 +17,8 @@ defmodule Twilio.Resources.Iam.V1.GetApiKeys do
   # credo:disable-for-next-line Credo.Check.Readability.MaxLineLength
   | `policy` | The \`Policy\` object is a collection that specifies the allowed Twilio permissions for the restricted key. For more information on the permissions available with restricted API keys, refer to the [Twilio documentation](https://www.twilio.com/docs/iam/api-keys/restricted-api-keys#permissions-available-with-restricted-api-keys). |
   | `sid` | The unique string that we created to identify the Key resource. |
+  # credo:disable-for-next-line Credo.Check.Readability.MaxLineLength
+  | `secret` | The secret your application uses to sign Access Tokens and to authenticate to the REST API (you will use this as the basic-auth `password`).  **Note that for security reasons, this field is ONLY returned when the API Key is first created.** |
   """
 
   @type t :: %__MODULE__{
@@ -24,10 +26,12 @@ defmodule Twilio.Resources.Iam.V1.GetApiKeys do
           date_updated: String.t() | nil,
           friendly_name: String.t() | nil,
           policy: map() | nil,
-          sid: String.t() | nil
+          sid: String.t() | nil,
+          secret: String.t() | nil
         }
 
-  defstruct [:date_created, :date_updated, :friendly_name, :policy, :sid]
+  @derive {Inspect, except: [:secret]}
+  defstruct [:date_created, :date_updated, :friendly_name, :policy, :sid, :secret]
 
   @object_name "iam.v1.key"
   def object_name, do: @object_name

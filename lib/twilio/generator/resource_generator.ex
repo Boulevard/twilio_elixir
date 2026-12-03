@@ -3,6 +3,13 @@ defmodule Twilio.Generator.ResourceGenerator do
 
   alias Twilio.Generator.Naming
 
+  # Hidden from Inspect so logs and crash reports never print them.
+  @credential_fields ~w(
+    access_token accessToken auth_token binding csrf_token id_token idToken
+    inquiry_session_token password profile_api_key RecoveryToken refresh_token
+    secondary_auth_token secret sessionToken Token token
+  )
+
   @doc "Generate a resource struct module source string."
   @spec generate(map(), String.t(), String.t() | nil) :: String.t()
   def generate(resource, product, version) do
@@ -23,6 +30,7 @@ defmodule Twilio.Generator.ResourceGenerator do
     defmodule_line = "defmodule #{inspect(module_name)} do"
     defmodule_disable = credo_line_length_disable(defmodule_line)
     struct_disable = credo_struct_field_disable(properties)
+    inspect_derive = generate_inspect_derive(properties)
 
     """
     # File generated from Twilio's OpenAPI spec — do not edit manually
@@ -35,7 +43,7 @@ defmodule Twilio.Generator.ResourceGenerator do
     #{type_fields}
             }
 
-    #{struct_disable}  defstruct [#{field_list}]
+    #{inspect_derive}#{struct_disable}  defstruct [#{field_list}]
 
       @object_name "#{schema_name}"
       def object_name, do: @object_name
@@ -161,6 +169,13 @@ defmodule Twilio.Generator.ResourceGenerator do
       nullable = if prop.nullable, do: " | nil", else: ""
       "          #{prop.name}: #{elixir_type}#{nullable}"
     end)
+  end
+
+  defp generate_inspect_derive(properties) do
+    case Enum.filter(properties, &(&1.name in @credential_fields)) do
+      [] -> ""
+      fields -> "  @derive {Inspect, except: [#{Enum.map_join(fields, ", ", &":#{&1.name}")}]}\n"
+    end
   end
 
   defp generate_sid_prefix_attr(nil), do: ""

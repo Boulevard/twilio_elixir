@@ -66,6 +66,7 @@ defmodule Twilio.Resources.Api.V2010.Account do
           uri: String.t() | nil
         }
 
+  @derive {Inspect, except: [:auth_token]}
   defstruct [
     :auth_token,
     :date_created,
